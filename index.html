@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gyan Bharti Computer Education | Digital Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2fe; --gold: #fcc201; --red: #ff003c; --dark: #050505; }
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-user-drag: none; }
+        
+        body { 
+            background: var(--dark); color: white; font-family: 'Rajdhani', sans-serif;
+            background-image: radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Protection Effects */
+        header { 
+            padding: 20px; text-align: center; border-bottom: 2px solid var(--neon);
+            backdrop-filter: blur(15px); position: sticky; top: 0; z-index: 1000;
+            background: rgba(0,0,0,0.9); box-shadow: 0 0 20px rgba(0,242,254,0.2);
+        }
+        .logo { font-family: 'Orbitron'; font-size: 2.2rem; color: var(--neon); text-shadow: 0 0 15px var(--neon); }
+
+        .section { padding: 50px 20px; max-width: 1100px; margin: auto; }
+        h2 { font-family: 'Orbitron'; color: var(--gold); margin-bottom: 25px; text-align: center; letter-spacing: 3px; text-transform: uppercase; }
+
+        /* Course Grid Styling */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { 
+            background: rgba(255,255,255,0.02); padding: 25px; border-radius: 15px;
+            border: 1px solid rgba(0,242,254,0.2); transition: 0.4s; text-align: center;
+        }
+        .card:hover { border-color: var(--neon); background: rgba(0,242,254,0.08); transform: translateY(-10px); box-shadow: 0 0 30px rgba(0,242,254,0.2); }
+        .card h3 { color: var(--neon); font-family: 'Orbitron'; margin-bottom: 10px; font-size: 1.4rem; }
+        .card p { color: #aaa; font-size: 0.9rem; }
+
+        /* Contact & Info Box */
+        .info-panel {
+            background: rgba(252, 194, 1, 0.05); border: 1px solid var(--gold);
+            padding: 25px; border-radius: 20px; margin-bottom: 40px; border-left: 10px solid var(--gold);
+        }
+        .info-panel h3 { color: var(--gold); font-family: 'Orbitron'; margin-bottom: 10px; }
+        .info-panel p { font-size: 1.1rem; line-height: 1.6; }
+        .info-panel b { color: var(--neon); }
+
+        /* Form Styling */
+        .form-container { 
+            background: #000; padding: 40px; border-radius: 30px; border: 1px solid var(--neon);
+            box-shadow: 0 0 50px rgba(0,242,254,0.1);
+        }
+        input, select { 
+            width: 100%; padding: 12px; background: #111; border: 1px solid #333; 
+            border-radius: 8px; color: white; margin-bottom: 15px; outline: none;
+        }
+        input:focus { border-color: var(--neon); }
+
+        .btn-send { 
+            width: 100%; padding: 18px; background: var(--neon); color: #000;
+            font-family: 'Orbitron'; font-weight: bold; border: none; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 0 20px var(--neon); transition: 0.3s;
+        }
+        .btn-send:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        .scanner {
+            position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--neon); opacity: 0.2; z-index: 9999;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="scanner"></div>
+
+    <header>
+        <div class="logo">GYAN BHARTI</div>
+        <p style="color: var(--gold); font-size: 0.7rem; letter-spacing: 3px;">COMPUTER EDUCATION & TECHNOLOGY</p>
+    </header>
+
+    <section class="section">
+        <div class="info-panel">
+            <h3>DIRECTOR_INFO</h3>
+            <p>NAME: <b>RAJ KUMAR GUPTA</b></p>
+            <p>ADDRESS: <b>Kotwa, Near Kotwa Hospital, Raniganj Bairia, Ballia</b></p>
+            <p>CONTACT: <b>+91 8429186003</b></p>
+        </div>
+
+        <h2>01_FEATURED_COURSES</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>ADCA+</h3>
+                <p>Advance Diploma in Computer Application Plus (15 Months Professional)</p>
+            </div>
+            <div class="card">
+                <h3>ADCA</h3>
+                <p>Advance Diploma in Computer Application (1 Year Master Program)</p>
+            </div>
+            <div class="card">
+                <h3>DCA</h3>
+                <p>Diploma in Computer Application (6 Months Foundation)</p>
+            </div>
+            <div class="card">
+                <h3>CCC</h3>
+                <p>Course on Computer Concepts (Government Recognized 3 Months)</p>
+            </div>
+            <div class="card">
+                <h3>TALLY PRIME</h3>
+                <p>Accounting & Inventory with GST Compliance (Latest Version)</p>
+            </div>
+            <div class="card">
+                <h3>DTP</h3>
+                <p>Desktop Publishing - Photoshop, CorelDraw, Pagemaker</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="form-container">
+            <h2 style="color:var(--neon)">ONLINE_ADMISSION_PORTAL</h2>
+            <form id="regForm">
+                <input type="text" id="sn" placeholder="STUDENT NAME" required>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <input type="text" id="fn" placeholder="FATHER'S NAME">
+                    <input type="text" id="mn" placeholder="MOTHER'S NAME">
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <input type="number" id="ph" placeholder="WHATSAPP NUMBER">
+                    <input type="date" id="dob">
+                </div>
+                
+                <label style="color:var(--neon); font-size:0.8rem; display:block; margin-bottom:5px;">CHOOSE YOUR COURSE</label>
+                <select id="crs">
+                    <option value="ADCA+">ADCA+ (Advance Diploma Plus)</option>
+                    <option value="ADCA">ADCA (Advance Diploma)</option>
+                    <option value="DCA">DCA (Diploma Course)</option>
+                    <option value="CCC">CCC (Course on Computer Concepts)</option>
+                    <option value="TALLY PRIME">TALLY PRIME (Accounting)</option>
+                    <option value="DTP">DTP (Graphic Designing)</option>
+                    <option value="TYPING">ENGLISH/HINDI TYPING</option>
+                    <option value="PYTHON">PYTHON PROGRAMMING</option>
+                </select>
+
+                <button type="button" class="btn-send" onclick="launch()">SUBMIT APPLICATION</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align:center; padding:30px; color:#444; font-size:0.8rem; border-top:1px solid #111;">
+        &copy; 2026 GYAN BHARTI COMPUTER EDUCATION | RANIGANJ BAIRIA BALLIA
+    </footer>
+
+    <script>
+        // Security: Block F12 and Shortcuts
+        document.onkeydown = function(e) {
+            if (e.keyCode === 123 || (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))) {
+                alert("PROTECTED ACCESS ONLY");
+                return false;
+            }
+        };
+
+        function launch() {
+            const num = "918429186003";
+            const name = document.getElementById('sn').value;
+            const father = document.getElementById('fn').value;
+            const mother = document.getElementById('mn').value;
+            const ph = document.getElementById('ph').value;
+            const course = document.getElementById('crs').value;
+            const date = new Date().toLocaleDateString();
+
+            if(!name || !ph) return alert("Please fill Name and Contact No.");
+
+            let msg = `*━━━━━━━━━━━━━━━*%0a` +
+                      `*🌟 GYAN BHARTI ADMISSION 🌟*%0a` +
+                      `*━━━━━━━━━━━━━━━*%0a%0a` +
+                      `*✅ STUDENT:* ${name.toUpperCase()}%0a` +
+                      `*✅ FATHER:* ${father}%0a` +
+                      `*✅ MOTHER:* ${mother}%0a` +
+                      `*✅ COURSE:* ${course}%0a` +
+                      `*✅ CONTACT:* ${ph}%0a%0a` +
+                      `*━━━━━━━━━━━━━━━*%0a` +
+                      `*📅 DATE:* ${date}%0a` +
+                      `_Sent via Gyan Bharti Web-Portal_`;
+
+            window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
